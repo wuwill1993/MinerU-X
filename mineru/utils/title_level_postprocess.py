@@ -9,6 +9,7 @@ from loguru import logger
 
 from mineru.utils.config_reader import get_llm_aided_config
 from mineru.utils.llm_aided import llm_aided_title
+from mineru.utils.rule_based_title_level import rule_based_title_leveling
 
 
 SUPPORTED_PDF_BACKENDS = {"pipeline", "vlm", "hybrid"}
@@ -41,6 +42,8 @@ def apply_title_leveling_to_pdf_info(pdf_info: list[dict[str, Any]]):
             elapsed = time.perf_counter() - start_time
             status = "finished" if success else "failed"
             logger.info(f"title leveling {status}, cost: {elapsed:.2f}s")
+    else:
+        rule_based_title_leveling(pdf_info)
 
 
 def finalize_client_side_middle_json(middle_json: dict[str, Any]) -> dict[str, Any]:
